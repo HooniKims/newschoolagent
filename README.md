@@ -1,4 +1,4 @@
-# 학부모총회 준비에 쓰는 AI 에이전트
+# New 에이전트 강의
 
 [강의 열기](https://newschoolagent.alluser.kr/) · [활동지](https://newschoolagent.alluser.kr/workbook.html) · [실습 폴더](https://newschoolagent.alluser.kr/practice.zip)
 
