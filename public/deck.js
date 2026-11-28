@@ -312,7 +312,7 @@
     if (!panel.open) panel.showModal();
   }
 
-  window.installPresenterControls({screen: stage, button: byId('fullscreen'), panel, move: advance});
+  window.installPresenterControls({screen: stage, surface: stage, button: byId('fullscreen'), panel, move: advance});
 
   byId('replay').addEventListener('click', playScene);
   byId('previous').addEventListener('click', () => advance(-1));
@@ -321,9 +321,6 @@
   byId('open-notes').addEventListener('click', () => togglePanel('note'));
   byId('open-material').addEventListener('click', () => togglePanel('material'));
 
-  slide.addEventListener('click', event => {
-    if (phase !== -1 && !event.target.closest('a') && !getSelection()?.toString()) advance(1);
-  });
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;

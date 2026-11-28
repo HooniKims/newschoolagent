@@ -7,8 +7,8 @@
   <meta property="og:title" content="New 에이전트 강의">
   <title>New 에이전트 강의</title><link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <link rel="stylesheet" href="./applied-backdrops.css">
-  <link rel="stylesheet" href="./deck.css?v=presenter2">
-  <link rel="stylesheet" href="./scenery.css?v=3">
+  <link rel="stylesheet" href="./deck.css?v=touch1">
+  <link rel="stylesheet" href="./scenery.css?v=touch1">
   <script defer src="./content.js?v=family2"></script>
   <link rel="stylesheet" href="./motion-a.css?v=family1">
   <link rel="stylesheet" href="./motion-b.css?v=family1">
@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="./prompt-motion.css">
   <script defer src="./chat-typing.js"></script>
   <script defer src="./prompt-motion.js?v=family1"></script>
-  <script defer src="./presenter-controls.js"></script>
-  <script defer src="./deck.js?v=presenter2"></script>
+  <script defer src="./presenter-controls.js?v=touch1"></script>
+  <script defer src="./deck.js?v=touch1"></script>
 </head>
 <body>
   <main class="deck" id="deck" aria-label="New 에이전트 강의 발표 슬라이드">
@@ -51,7 +51,7 @@
           <button id="fullscreen" type="button" title="전체 화면 (F)" aria-label="전체 화면">⛶</button>
         </nav>
         <nav aria-label="슬라이드 이동">
-          <button id="previous" type="button" aria-label="이전 단계">←</button>
+          <button id="rotate-view" type="button" aria-pressed="false" title="발표 화면 회전">가로 보기</button><button id="previous" type="button" aria-label="이전 단계">←</button>
           <output id="position" aria-live="polite"></output>
           <button id="next" type="button" aria-label="다음 단계">→</button>
         </nav>
