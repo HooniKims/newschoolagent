@@ -312,21 +312,7 @@
     if (!panel.open) panel.showModal();
   }
 
-  async function toggleFullscreen() {
-    if (stage.classList.contains('fullscreen')) {
-      stage.classList.remove('fullscreen');
-      return;
-    }
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (document.webkitFullscreenElement) document.webkitExitFullscreen();
-      else if (stage.requestFullscreen) await stage.requestFullscreen();
-      else if (stage.webkitRequestFullscreen) stage.webkitRequestFullscreen();
-      else stage.classList.add('fullscreen');
-    } catch {
-      stage.classList.add('fullscreen');
-    }
-  }
+  window.installPresenterControls({screen: stage, button: byId('fullscreen'), panel, move: advance});
 
   byId('replay').addEventListener('click', playScene);
   byId('previous').addEventListener('click', () => advance(-1));
@@ -334,13 +320,12 @@
   byId('open-list').addEventListener('click', () => togglePanel('list'));
   byId('open-notes').addEventListener('click', () => togglePanel('note'));
   byId('open-material').addEventListener('click', () => togglePanel('material'));
-  byId('fullscreen').addEventListener('click', toggleFullscreen);
 
   slide.addEventListener('click', event => {
     if (phase !== -1 && !event.target.closest('a') && !getSelection()?.toString()) advance(1);
   });
   document.addEventListener('keydown', event => {
-    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+    if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
 
     const key = event.code;
@@ -352,15 +337,9 @@
     }
     if (panel.open || event.repeat) return;
 
-    if (key === 'Escape') stage.classList.remove('fullscreen');
-    else if (key === 'KeyR') playScene();
-    else if (key === 'KeyF') {
-      if (!event.repeat) toggleFullscreen();
-    } else if (key === 'Home') move(0);
+    if (key === 'KeyR') playScene();
+    else if (key === 'Home') move(0);
     else if (key === 'End') move(lessons.length - 1);
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(key)) advance(-1);
-    else if (['ArrowRight', 'ArrowDown', 'PageDown'].includes(key) ||
-      (key === 'Space' && !event.target.closest('button, a'))) advance(1);
     else return;
     event.preventDefault();
   });

@@ -43,8 +43,8 @@ button:disabled { opacity: .42; cursor: default; }
   background: var(--paper);
   container-type: inline-size;
 }
-.stage:is(:fullscreen, .fullscreen) { width: 100%; height: 100%; }
-.stage.fullscreen { position: fixed; inset: 0; z-index: 1; }
+.stage:is(:fullscreen, .presenter-expanded) { width: 100%; height: 100%; }
+.stage.presenter-expanded { position: fixed; inset: 0; z-index: 1; }
 .stage:-webkit-full-screen { width: 100%; height: 100%; }
 
 .masthead, .controls {
