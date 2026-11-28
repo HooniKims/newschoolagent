@@ -1,0 +1,71 @@
+/* 채팅 말풍선 타자 애니메이션(chat-typing.js와 짝).
+   글자는 처음부터 제자리에 있고 보이기만 늦춘다. 그래서 말풍선 크기와 줄바꿈이 재생 중에도 최종 화면과 같다. */
+
+/* 타자용 전용 태그는 글자만 감싼다. 장면 CSS의 "*" 선택자가 걸려도 배치와 글꼴이 바뀌지 않게 막는다. */
+ct-node, ct-on, ct-cur, ct-off, ct-caret {
+  display: inline !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  font: inherit !important;
+  letter-spacing: inherit !important;
+  color: inherit !important;
+  text-decoration: inherit !important;
+  float: none !important;
+  width: auto !important;
+  height: auto !important;
+  transform: none !important;
+  animation: none !important;
+}
+
+/* 차례가 오지 않은 말풍선. 자리는 차지한다. */
+.ct-wait { opacity: 0; }
+.ct-typing, .ct-done { opacity: 1; }
+
+/* 아직 치지 않은 글과, 그 글만 담은 강조 태그(배경·밑줄이 먼저 보이지 않게) */
+ct-off { opacity: 0 !important; }
+.ct-el-off { opacity: 0; }
+
+/* 조합 중인 글자: 완성 글자가 자리를 잡고, 지금 모양을 그 위에 덧그린다. */
+ct-cur { position: relative; -webkit-text-fill-color: transparent; }
+ct-cur::before {
+  content: attr(data-c);
+  content: attr(data-c) / "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: pre;
+  -webkit-text-fill-color: currentColor;
+}
+
+/* 커서: 폭이 없어 배치를 밀지 않는다. 교사가 치는 말풍선에서만 보인다. */
+ct-caret { position: relative; }
+.ct-typing[data-chat="user"]:not([data-chat-rhythm="prompt"]) ct-node[active] > ct-caret::after,
+.ct-typing[data-chat-rhythm="prompt"] ct-caret::after {
+  content: "";
+  position: absolute;
+  left: .04em;
+  top: .12em;
+  height: 1em;
+  border-left: .08em solid currentColor;
+  animation: ct-blink .9s steps(1) infinite;
+}
+.ct-typing[data-chat-rhythm="prompt"] ct-caret::after {
+  visibility:hidden;top:0;height:1.1em;border-left-width:.095em;animation-duration:1s;
+}
+.ct-typing[data-chat-rhythm="prompt"] ct-node[active] > ct-caret::after {visibility:visible}
+@keyframes ct-blink { 50% { opacity: 0; } }
+
+/* 동작 줄이기·인쇄: 스크립트가 감싼 상태로 남아 있어도 원문이 그대로 보인다. */
+@media (prefers-reduced-motion: reduce) {
+  .ct-wait, ct-off, .ct-el-off { opacity: 1 !important; }
+  ct-cur { -webkit-text-fill-color: currentColor; }
+  ct-cur::before, ct-caret::after { content: none !important; }
+}
+@media print {
+  .ct-wait, ct-off, .ct-el-off { opacity: 1 !important; }
+  ct-cur { -webkit-text-fill-color: currentColor; }
+  ct-cur::before, ct-caret::after { content: none !important; }
+}

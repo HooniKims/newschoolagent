@@ -1,0 +1,43 @@
+@font-face {
+  font-family: Paperlogy;
+  src: url(/art/Paperlogy-5Medium.woff2);
+}
+* { box-sizing: border-box; }
+body {
+  max-width: 780px;
+  margin: auto;
+  padding: 32px 24px 80px;
+  background: #fcfaf5;
+  color: #1a3300;
+  font: 17px/1.75 Paperlogy, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+a { color: inherit; text-underline-offset: .2em; }
+h1, h2 { line-height: 1.35; }
+article, details {
+  border-top: 1px solid #8e9b83;
+  margin-top: 36px;
+  padding-top: 8px;
+}
+blockquote {
+  margin: 12px 0;
+  padding: 14px 20px;
+  background: #edf4de;
+  border-left: 4px solid #597445;
+  white-space: pre-line;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  border: 1px solid;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+summary { cursor: pointer; padding: 12px 0; }
+@media print {
+  nav, button { display: none; }
+  article { break-inside: avoid; }
+}

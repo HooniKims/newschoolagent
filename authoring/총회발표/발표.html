@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>솔빛연습학교 · 1학기 학부모총회</title>
+<style>
+@font-face{font-family:Paper;src:url('{{medium}}')}@font-face{font-family:Paper;src:url('{{bold}}');font-weight:800}
+*{box-sizing:border-box}body{margin:0;background:#263b31;color:#193f32;font:500 1rem/1.6 Paper,system-ui,sans-serif;word-break:keep-all}
+main{position:relative;width:min(100vw,177.78dvh);aspect-ratio:16/9;min-height:0;container-type:inline-size;background:#faf5e7;overflow:hidden}
+body{min-height:100dvh;display:grid;place-items:center}section{position:absolute;inset:0;isolation:isolate;display:flex;flex-direction:column;justify-content:center;padding:5% 6.6% 10%;overflow:hidden}
+section[hidden]{display:none}.land{position:absolute;z-index:-2;inset:-4%;background-size:cover;background-position:65% 47%;animation:drift 20s ease-in-out infinite alternate}
+section::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbf6e9 0%,#fbf6e9f7 24%,#fbf6e9cb 43%,#fbf6e920 75%,transparent),linear-gradient(0deg,#fbf6e9e6,transparent 24%);pointer-events:none}
+header{position:absolute;top:6%;left:6.6%;font-size:1.6cqw;letter-spacing:.05em;font-weight:800}
+h1,h2,p{margin:0}h1,h2{max-width:66%;font-size:7cqw;line-height:1.12;letter-spacing:-.055em;font-weight:800;text-wrap:balance}
+h1 span{display:block;color:#287258}h2{font-size:5.5cqw}p,dl{max-width:55%;font-size:2.18cqw;line-height:1.55;margin:1.2em 0 0}
+dt{font-weight:800;color:#196247}dd{margin:0 0 .65em}
+nav{position:absolute;inset:auto 5% 3.2%;display:flex;align-items:center;gap:.6em}button{border:1px solid #b2bcae;background:#fffcf4ed;color:inherit;font:inherit;border-radius:2em;padding:.35em 1em;cursor:pointer}
+button:disabled{opacity:.47}button:focus-visible{outline:3px solid #2f7158}output{font-size:1em;font-variant-numeric:tabular-nums;margin-right:auto}
+@keyframes drift{from{transform:translateX(-1%) scale(1.01)}to{transform:translateX(1.3%) scale(1.06)}}
+@media(orientation:portrait){main{width:100%;height:100dvh;aspect-ratio:auto}section{justify-content:flex-start;padding:26% 8% 16%}.land{background-position:68% bottom;background-size:auto 70%;background-repeat:no-repeat}section::before{background:linear-gradient(#fbf6e9 26%,#fbf6e9f0 40%,#fbf6e9a8 58%,transparent 80%,#fbf6e9d9)}header{font-size:4cqw}h1,h2{font-size:10cqw;max-width:100%}p,dl{font-size:4.7cqw;max-width:100%}}
+@media(prefers-reduced-motion:reduce){.land{animation:none}}
+</style>
+</head>
+<body>
+<main aria-label="학부모총회 발표">
+<section><div class="land" style="background-image:url('{{gate}}')"></div><header>솔빛연습학교</header><h1>1학기<span>학부모총회</span></h1><p>6월 12일 오후 2시–4시<br>학교 {{venue}}</p></section>
+<section hidden><div class="land" style="background-image:url('{{library}}')"></div><header>학교 교육활동 안내</header><h2>책을 고르고,<br>질문을 만듭니다</h2><dl><dt>아침 독서</dt><dd>학생이 읽고 싶은 책을 직접 고릅니다.</dd><dt>주제 탐구</dt><dd>모둠별로 질문을 정해 함께 조사합니다.</dd></dl></section>
+<section hidden><div class="land" style="background-image:url('{{reading}}')"></div><header>학급 운영 안내</header><h2>금요일에는<br>학급 알림장을<br>확인해 주세요</h2><p>담임 선생님이 다음 주 준비물과 일정을 알려 드립니다.</p></section>
+<section hidden><div class="land" style="background-image:url('{{club}}')"></div><header>질의응답</header><h2>어떤 점이<br>궁금하신가요?</h2><p>학교 교육활동과 학급 운영에 관해<br>편하게 질문해 주세요.</p></section>
+<nav aria-label="발표 조작"><output aria-live="polite"></output><button id="full">전체 화면</button><button id="prev" aria-label="이전 장">←</button><button id="next" aria-label="다음 장">→</button></nav>
+</main>
+<script>
+const pages = [...document.querySelectorAll('section')];
+const previous = document.getElementById('prev');
+const next = document.getElementById('next');
+let index;
+function render() {
+  index = Math.min(pages.length, Math.max(1, Number(location.hash.slice(1)) || 1)) - 1;
+  index = Math.trunc(index);
+  pages.forEach((page, i) => page.hidden = i !== index);
+  previous.disabled = index === 0;
+  next.disabled = index === pages.length - 1;
+  document.querySelector('output').textContent = (index + 1) + ' / ' + pages.length;
+}
+function move(delta) {
+  const target = Math.min(pages.length, Math.max(1, index + delta + 1));
+  if (target === index + 1) return;
+  location.hash = target;
+  render();
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+const full = document.getElementById('full');
+full.hidden = !document.fullscreenEnabled;
+full.onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener('fullscreenchange', () => full.textContent = document.fullscreenElement ? '전체 화면 종료' : '전체 화면');
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  if (['ArrowRight','PageDown'].includes(e.key)) move(1);
+  else if (['ArrowLeft','PageUp'].includes(e.key)) move(-1);
+  else return;
+  e.preventDefault();
+});
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body></html>

@@ -1,0 +1,133 @@
+/* The illustrated desk sits in the upper margin, behind the title and demonstration. */
+.applied-ambient-motion {
+  --period:5.6s; --main-motion:ambient-weigh; --second-motion:ambient-page;
+  position:absolute; inset:0; overflow:hidden; z-index:-1; pointer-events:none;
+}
+.applied-halo {
+  position:absolute; width:46cqw; height:45cqh; right:-9cqw; top:-7cqh;
+  background:radial-gradient(ellipse, #b4cfc65e 0%, #ead6b736 44%, transparent 70%);
+}
+.applied-wash {
+  position:absolute; right:-2%; bottom:0; width:39%; height:62%; opacity:.33; overflow:hidden;
+  mask-image:radial-gradient(ellipse at 92% 74%,#000 9%,#000d 29%,#0006 54%,transparent 74%);
+}
+.applied-wash img { display:block; width:100%; height:100%; object-fit:cover; object-position:64% 64%; }
+.applied-ambient-motion:is([data-action="file"],[data-action="write"],[data-action="seal"],[data-action="play"],[data-action="inspect"]) .applied-wash {
+  width:31%; height:48%; opacity:.24;
+}
+.applied-ambient-motion:is([data-action="ride"],[data-action="draft"],[data-action="bind"],[data-action="check"]) .applied-wash {
+  left:-3%; right:auto; mask-image:radial-gradient(ellipse at 10% 78%,#000 8%,#000b 30%,#0004 56%,transparent 76%);
+}
+.applied-ambient-motion[data-action="rest"] .applied-wash {
+  left:-4%; bottom:0; width:45%; height:73%; opacity:.77;
+  mask-image:radial-gradient(ellipse at 34% 69%,#000 12%,#000d 39%,#0002 65%,transparent 79%);
+}
+.applied-ambient-motion:is([data-action="count"],[data-action="flip"]) .applied-still-life {top:6cqh;right:1.7cqw;width:22cqw;}
+.applied-still-life {
+  position:absolute; width:19.6cqw; height:26.5cqh; right:1.3cqw; top:3.9cqh;
+  opacity:.83; isolation:isolate;
+}
+.applied-prop {
+  position:absolute; object-fit:contain; height:auto; max-width:none;
+  transform-origin:48% 83%;
+}
+.applied-main { width:65%; right:3%; bottom:-1%; z-index:2; }
+.applied-second { width:43%; left:2%; bottom:-2%; z-index:1; }
+.applied-ambient-motion:is([data-action="seal"],[data-action="inspect"],[data-action="check"],[data-action="approve"],[data-action="search"],[data-action="compare"]) .applied-second {
+  left:8%; bottom:8%; z-index:3;
+}
+.applied-ambient-motion:is([data-action="inspect"],[data-action="search"],[data-action="compare"]) {
+  --main-motion:ambient-rustle; --second-motion:ambient-search; --period:6s;
+}
+.applied-ambient-motion:is([data-action="seal"],[data-action="approve"],[data-action="check"]) {
+  --main-motion:ambient-press; --second-motion:ambient-stamp; --period:4.8s;
+}
+.applied-ambient-motion:is([data-action="file"],[data-action="open"],[data-action="bind"]) {
+  --main-motion:ambient-open; --second-motion:ambient-file; --period:5.8s;
+}
+.applied-ambient-motion:is([data-action="record"],[data-action="play"]) { --main-motion:ambient-listen; --period:5s; }
+.applied-ambient-motion[data-action="write"] { --main-motion:ambient-rustle; --period:5.1s; }
+.applied-ambient-motion[data-action="count"] { --main-motion:ambient-keypress; --period:4.6s; }
+.applied-ambient-motion[data-action="ride"] { --main-motion:ambient-drive; --period:4.8s; }
+.applied-ambient-motion[data-action="rest"] { --main-motion:ambient-breathe; --period:8s; }
+.applied-ambient-motion[data-action="draft"] { --main-motion:ambient-page; --second-motion:ambient-open; }
+.applied-ambient-motion[data-action="exchange"] { --main-motion:ambient-hand-over; --second-motion:ambient-receive; }
+.applied-ambient-motion[data-action="flip"] { --main-motion:ambient-turn; --second-motion:ambient-open; }
+.applied-ambient-motion[data-action="rest"] .applied-still-life { width:21cqw; height:35cqh; top:29cqh; right:3cqw; }
+.applied-ambient-motion[data-action="rest"] .applied-halo { top:16cqh; height:62cqh; }
+.applied-ambient-motion[data-action="rest"] .applied-main { width:89%; }
+.applied-ambient-motion[data-action="ride"] .applied-main { width:77%; bottom:0; }
+.applied-ambient-motion[data-action="open"] .applied-second { left:0; bottom:9%; }
+.applied-ambient-motion[data-action="compare"] .applied-second { left:24%; bottom:-1%; }
+.applied-ambient-motion[data-action="check"] .applied-second { left:5%; bottom:13%; width:36%; }
+.applied-ambient-motion[data-action="bind"] .applied-second { left:9%; bottom:9%; }
+.applied-wave {
+  position:absolute; display:flex; align-items:center; gap:.28cqw;
+  left:15%; top:24%; height:5cqh; transform:rotate(-6deg); color:#287565;
+}
+.applied-wave i { width:.32cqw; height:60%; border-radius:1cqw; background:currentColor; }
+.applied-wave i:nth-child(2n) { height:100%; }
+.applied-wave i:nth-child(3n) { height:45%; }
+.applied-rings { position:absolute; right:12%; top:19%; z-index:0; }
+.applied-rings i { position:absolute; width:3.8cqw; height:3.8cqw; border:.18cqw solid #398d80; border-radius:50%; }
+.applied-tick { position:absolute; width:1.1%; height:14%; right:43%; bottom:31%; background:#af4f2f; transform-origin:50% 95%; z-index:3; border-radius:1cqw; }
+.applied-road {
+  position:absolute; left:6%; right:1%; bottom:7%; height:.35cqh; transform:rotate(-4deg);
+  background:repeating-linear-gradient(to right,#927f5480 0 .7cqw,transparent .7cqw 1.65cqw);
+  mask-image:linear-gradient(to right,transparent,black 20%,black 80%,transparent);
+}
+.applied-key { position:absolute; width:5%; aspect-ratio:1; right:25%; bottom:24%; z-index:3; border: .2cqw solid #f0ad50; border-radius:27%; }
+.applied-pencil {
+  position:absolute; width:2.8%; height:39%; right:12%; bottom:15%; z-index:3;
+  background:linear-gradient(90deg,#c57a33,#efb964 45%,#ac713d); transform:rotate(31deg); border-radius:30% 30% 0 0;
+}
+.applied-pencil::after { content:""; position:absolute; inset:99% 0 auto; height:15%; background:#885c42; clip-path:polygon(0 0,100% 0,50% 100%); }
+@media (prefers-reduced-motion:no-preference) {
+  .applied-wash img { animation:ambient-scene 15s ease-in-out infinite alternate; }
+  #stage .op-photo { animation:ambient-photo 11s ease-in-out infinite alternate; }
+  .applied-main { animation:var(--main-motion) var(--period) ease-in-out infinite; }
+  .applied-second { animation:var(--second-motion) var(--period) ease-in-out infinite; }
+  .applied-wave i { animation:ambient-sound 1.35s ease-in-out infinite alternate; }
+  .applied-wave i:nth-child(2n) { animation-delay:-.65s; }
+  .applied-wave i:nth-child(3n) { animation-delay:-1.05s; }
+  .applied-rings i { animation:ambient-ripple 3.5s ease-out infinite; }
+  .applied-rings i+i { animation-delay:-1.75s; }
+  .applied-tick { animation:ambient-clock 36s linear infinite; }
+  .applied-road { animation:ambient-road 1s linear infinite; }
+  .applied-key { animation:ambient-key 2.35s ease-in-out infinite; }
+  .applied-pencil { animation:ambient-write 4.2s ease-in-out infinite; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .applied-ambient-motion *, .applied-ambient-motion *::after { animation:none!important; }
+  .applied-rings i+i { display:none; }
+}
+@keyframes ambient-weigh { 50%{transform:translateY(-3%) rotate(-3deg)} }
+@keyframes ambient-page { 44%{transform:translate(-6%,-10%) rotate(-8deg)} }
+@keyframes ambient-rustle { 50%{transform:translateY(-2%) rotate(2.8deg)} }
+@keyframes ambient-search { 20%{transform:translate(12%,-20%) rotate(-9deg)}65%{transform:translate(38%,7%) rotate(8deg)} }
+@keyframes ambient-press { 51%,59%{transform:translateY(2%) rotate(2deg)} }
+@keyframes ambient-stamp { 0%,100%{transform:translate(0,-9%) rotate(-10deg)}35%{transform:translate(37%,-36%) rotate(-2deg)}48%,56%{transform:translate(42%,5%) rotate(2deg)}75%{transform:translate(25%,-21%) rotate(-4deg)} }
+@keyframes ambient-open { 35%{transform:rotate(-6deg) translateY(-2%)}72%{transform:rotate(2deg)} }
+@keyframes ambient-file { 0%,100%{transform:rotate(-7deg)}38%{transform:translate(2%,-27%) rotate(-14deg)}72%{transform:translate(38%,-7%) rotate(2deg)} }
+@keyframes ambient-listen { 36%{transform:rotate(-4deg) translateY(-2%)}68%{transform:rotate(2deg)} }
+@keyframes ambient-keypress { 25%,65%{transform:rotate(2deg) translateY(1.5%)}45%,85%{transform:rotate(-1deg)} }
+@keyframes ambient-drive { 25%{transform:translate(-7%,1%) rotate(-1deg)}55%{transform:translate(0,-4%) rotate(1deg)}78%{transform:translate(6%,1%) rotate(-1deg)} }
+@keyframes ambient-breathe { 50%{transform:translateY(-3%) rotate(-2.5deg)} }
+@keyframes ambient-hand-over { 50%{transform:translate(-11%,-5%) rotate(-5deg)} }
+@keyframes ambient-receive { 50%{transform:translate(14%,-15%) rotate(8deg)} }
+@keyframes ambient-turn { 40%{transform:perspective(24cqw) rotateY(-14deg) rotate(-3deg) translateY(-4%)} }
+@keyframes ambient-sound { from{transform:scaleY(.28)}to{transform:scaleY(1)} }
+@keyframes ambient-ripple { from{transform:scale(.35);opacity:.7}to{transform:scale(2.4);opacity:0} }
+@keyframes ambient-clock { to{transform:rotate(360deg)} }
+@keyframes ambient-road { to{background-position:-1.65cqw 0} }
+@keyframes ambient-key { 0%,100%{opacity:.15;transform:scale(.8)}25%,55%{opacity:.9;transform:scale(1.3)}75%{opacity:.4;transform:translateX(-95%)} }
+@keyframes ambient-write { 0%,100%{transform:translate(-50%,-8%) rotate(31deg)}33%{transform:translate(19%,7%) rotate(38deg)}60%{transform:translate(-28%,15%) rotate(32deg)}80%{transform:translate(45%,22%) rotate(36deg)} }
+
+@keyframes ambient-scene {
+  from { transform:scale(1.06) translate(-2%,-1%); }
+  to { transform:scale(1.14) translate(1.8%,2%); }
+}
+@keyframes ambient-photo {
+  from { object-position:45% 42%; }
+  to { object-position:62% 58%; }
+}

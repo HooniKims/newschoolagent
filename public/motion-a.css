@@ -1,0 +1,397 @@
+/* Coordinates and type follow the width of the #motion host. */
+.ema {
+  --ink: #263f35;
+  --line: #ccd6ca;
+  --paper: #fffdf7;
+  --yellow: #f6df93;
+  --green: #dceadd;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 3cqw;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 5cqw;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 3cqw;
+  color: var(--ink);
+  background: #f2eee1;
+  font-size: 3.7cqw;
+  line-height: 1.32;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.ema *, .ema *::before, .ema *::after { box-sizing: border-box; }
+.ema p, .ema ul { margin: 0; }
+.ema strong, .ema b { font-weight: 800; }
+.ema small { display: block; font-size: .8em; }
+.ema mark { background: var(--yellow); color: inherit; }
+.ema del { color: #72584c; }
+.ema-art { display: block; max-width: 100%; object-fit: contain; }
+.ema-paper {
+  position: relative;
+  padding: 3.5cqw;
+  border: 1px solid #d8d1bf;
+  border-radius: .8cqw;
+  background: var(--paper);
+  box-shadow: 0 1cqw 2cqw #36534216;
+}
+.ema-paper strong { display: block; margin-bottom: 2cqw; font-size: 1.14em; }
+.ema-paper p + p { margin-top: 1.4cqw; }
+.ema-status {
+  justify-self: center;
+  z-index: 1;
+  padding: 1.5cqw 3.5cqw;
+  border: 1px solid #819985;
+  border-radius: 1cqw;
+  background: var(--green);
+  font-weight: 800;
+  text-align: center;
+  animation: ema-stamp .65s var(--ease) 1.65s both;
+}
+.ema-compare { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2cqw; }
+.ema-compare > div:first-child { animation: ema-spread-left .8s var(--ease) both; }
+.ema-compare > div:nth-child(2) { animation: ema-spread-right .8s var(--ease) .12s both; }
+.ema-scan {
+  position: absolute;
+  z-index: 1;
+  inset: 28% 0 auto;
+  height: 1.8cqw;
+  border-bottom: 1px solid #769072;
+  background: #d9e9bbad;
+  pointer-events: none;
+  animation: ema-scan 1.65s ease-in-out .45s both;
+}
+.ema-window {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #a9b7ab;
+  border-radius: 2cqw;
+  background: #fffef9;
+  box-shadow: 0 2cqw 5cqw #43524620;
+}
+.ema-bar {
+  position: relative;
+  padding: 2.2cqw 12cqw 2.2cqw 3cqw;
+  border-bottom: 1px solid var(--line);
+  background: #e1eae2;
+  font-weight: 800;
+  font-size: .92em;
+}
+.ema-bar::after {
+  content: "···";
+  position: absolute;
+  right: 3cqw;
+  top: 50%;
+  translate: 0 -50%;
+  letter-spacing: .2em;
+}
+.ema-workspace { display: grid; grid-template-columns: 27% minmax(0, 1fr); }
+.ema-workspace aside {
+  padding: 3cqw 2cqw;
+  border-right: 1px solid var(--line);
+  background: #f2f5ef;
+  font-size: .78em;
+}
+.ema-workspace aside b { display: block; padding-top: 3cqw; }
+.ema-workspace-main { min-width: 0; padding: 3cqw; }
+.ema-workspace-main ul {
+  list-style: none;
+  padding: 0;
+  font-size: .93em;
+}
+.ema-workspace-main li {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  padding: 1.7cqw 1cqw;
+  border-bottom: 1px solid #e3e8df;
+}
+.ema-workspace-main li small { color: #4b6357; }
+.ema-file {
+  flex: 0 0 4.2cqw;
+  height: 5.1cqw;
+  clip-path: polygon(0 0, 70% 0, 100% 25%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(#e8efdd 0 0) center 57% / 58% .32cqw no-repeat,
+    linear-gradient(#e8efdd 0 0) center 73% / 58% .32cqw no-repeat,
+    #618576;
+}
+.ema-typed span { animation: ema-key .01s linear calc(var(--i) * .039s) both; }
+
+/* The stage supplies the cover artwork. Only the working documents sit above it. */
+.ema-goal {
+  background: radial-gradient(ellipse closest-side, #fcfaf5e8 25%, #fcfaf5a6 66%, transparent 100%);
+}
+.ema-ticket {
+  justify-self: center;
+  padding: 3cqw 5cqw;
+  box-shadow: 0 2cqw 4cqw #3e362831;
+  background: var(--yellow);
+  font-size: 5.2cqw;
+  font-weight: 800;
+  transform: rotate(-3deg);
+  animation: ema-ticket 1.1s var(--ease) both;
+}
+.ema-tools, .ema-track, .ema-release, .ema-letter-rule {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2cqw;
+}
+.ema-tools span, .ema-track span, .ema-release span, .ema-letter-rule span {
+  padding: 1.5cqw 2.4cqw;
+  border: 1px solid #b0c3ad;
+  border-radius: 1cqw;
+  background: #e6efe2;
+}
+.ema-tools span { animation: ema-rise .65s var(--ease) .85s both; }
+.ema-tools span + span { animation-delay: 1.4s; }
+.ema-goal .ema-status { animation-delay: 1.9s; }
+.ema-correct { justify-self: center; width: 68%; animation: ema-turn .8s var(--ease) both; }
+.ema-correct mark { animation: ema-highlight .6s ease 1.05s both; }
+
+/* 2. The guide and skill are filed, one source is picked, a result is saved. */
+.ema-desk { background: #e9ecdf; }
+.ema-drawer {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 2.5cqw;
+  padding: 8cqw 5cqw 12cqw;
+  border-radius: 2cqw;
+  background: #c2d5bd;
+}
+.ema-drawer > strong { grid-column: 1 / -1; }
+.ema-drawer::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9cqw;
+  border-radius: 0 0 2cqw 2cqw;
+  background: #527461;
+}
+.ema-drawer > .ema-paper { height: 100%; animation: ema-file-down 1s var(--ease) .3s both; }
+.ema-drawer > .ema-paper + .ema-paper { animation-delay: 1.1s; }
+.ema-stack { position: relative; width: 76%; margin-inline: auto; }
+.ema-stack > div:first-child { transform: translate(7cqw, 4cqw) rotate(6deg); background: #ece7d6; }
+.ema-stack > div:nth-child(2) { animation: ema-pick 1.35s var(--ease) .6s both; }
+.ema-track { position: relative; }
+.ema-track span { animation: ema-light .5s ease .2s both; }
+.ema-track span:nth-child(2) { animation-delay: .56s; }
+.ema-track span:nth-child(3) { animation-delay: .95s; }
+.ema-tray {
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 29cqw;
+  height: 25cqw;
+}
+.ema-tray strong, .ema-outbox strong { position: absolute; bottom: 4cqw; background: var(--paper); padding: .5cqw 1.5cqw; }
+.ema-tray { animation: ema-file-down .8s var(--ease) 1.2s both; }
+
+/* 3. Open the folder, ask within Work, or paste into a web chat. */
+.ema-app { background: #e8eee8; }
+.ema-app .ema-window { animation: ema-open .75s var(--ease) both; }
+.ema-app .ema-workspace-main li { animation: ema-highlight .7s ease 1.05s both; }
+.ema-app .ema-typed { padding: 2.1cqw; border-radius: 2cqw; background: #edf3ec; }
+.ema-app .ema-found { animation: ema-rise .65s var(--ease) 1.5s both; }
+.ema-fallback { display: grid; gap: 2.5cqw; }
+.ema-fallback .ema-window:nth-child(2) { animation-delay: .85s; }
+.ema-fallback p { padding: 2.5cqw 3cqw; }
+.ema-fallback .ema-paste p + p { border-top: 1px solid var(--line); }
+.ema-paste { animation: ema-ink .75s ease 1.35s both; }
+
+/* 4. Inspect uncertain fields, propagate a venue change, then hand off. */
+.ema-audit > .ema-paper { width: 77%; margin-inline: auto; padding: 6cqw; }
+.ema-audit mark { animation: ema-highlight .6s ease .8s both; }
+.ema-audit .ema-paper p + p mark { animation-delay: 1.5s; }
+.ema-audit > .ema-lens {
+  animation: ema-inspect 2.1s var(--ease) both;
+  position: absolute;
+  width: 28%;
+  inset: auto 3% 13% auto;
+}
+.ema-change { justify-self: center; font-size: 5.5cqw; font-weight: 800; }
+.ema-audit-rows {
+  padding: 1cqw 3cqw;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 1.5cqw;
+}
+.ema-audit-rows p { display: flex; justify-content: space-between; gap: 2cqw; padding: 1.3cqw 0; }
+.ema-audit-rows p + p { border-top: 1px solid var(--line); }
+.ema-audit-rows b { animation: ema-slide .55s var(--ease) calc(.48s + var(--i) * .32s) both; }
+.ema-outbox {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-inline: auto;
+  width: 27cqw;
+  animation: ema-slide .8s var(--ease) both;
+}
+.ema-release { animation: ema-ink .45s ease 1.05s both; }
+
+/* 5. Explorer rows build, the guide opens, and four skill folders unfold. */
+.ema-explorer { background: #e8eee8; }
+.ema-explorer aside .ema-art { width: 10cqw; margin-bottom: 1cqw; }
+.ema-explorer .ema-workspace-main li { animation: ema-slide .65s var(--ease) .2s both; }
+.ema-explorer .ema-workspace-main li:nth-child(2) { animation-delay: .68s; }
+.ema-explorer .ema-workspace-main li:nth-child(3) { animation-delay: 1.15s; }
+.ema-explorer .ema-workspace-main li:nth-child(4) { animation-delay: 1.62s; }
+.ema-explorer .ema-workspace-main li:nth-child(5) { animation-delay: 2.05s; }
+.ema-explorer .ema-skill-names li { padding-block: 1cqw; }
+.ema-open-file { animation: ema-open 1.1s var(--ease) both; font-size: .88em; }
+.ema-open-file p { animation: ema-ink 1.05s ease 1s both; }
+
+/* 6. Marks on the meeting memo turn into a separate decision file. */
+.ema-extract { background: #eee7d6; }
+.ema-extract > .ema-source { padding: 5cqw; }
+.ema-source mark { animation: ema-highlight .7s ease .7s both; }
+.ema-source p:nth-of-type(2) mark { animation-delay: 1.47s; }
+.ema-extraction { display: grid; gap: 1.2cqw; }
+.ema-extraction .ema-paper { padding: 2.2cqw 3.5cqw; font-size: .9em; }
+.ema-extraction .ema-paper strong { margin-bottom: 1cqw; }
+.ema-extraction .ema-paper p + p { margin-top: .8cqw; }
+.ema-extraction > .ema-paper:first-child { width: 78%; }
+.ema-arrow { justify-self: center; animation: ema-file-down .9s var(--ease) .35s both; }
+.ema-extraction > .ema-paper:last-child { animation: ema-decisions 1s var(--ease) .9s both; }
+.ema-extraction mark { animation: ema-highlight .5s ease 1.7s both; }
+.ema-extract .ema-window .ema-paper { border: 0; border-radius: 0; box-shadow: none; }
+.ema-extract .ema-window .ema-status { width: fit-content; margin: 1cqw auto 3cqw; background: #f7e8b5; }
+
+/* 7. The plan settles onto a clipboard, then receives a match check. */
+.ema-plan { background: #e7ebdf; }
+.ema-clipboard {
+  position: relative;
+  padding: 5cqw 2.5cqw 2.5cqw;
+  border-radius: 2cqw;
+  background: #839687;
+}
+.ema-clipboard::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 1cqw 36% auto;
+  height: 6cqw;
+  border-radius: 1cqw;
+  background: #bcc7ba;
+}
+.ema-clipboard .ema-paper { animation: ema-clip 1.15s var(--ease) both; }
+.ema-clipboard p { padding: .5cqw 0; border-top: 1px solid var(--line); }
+.ema-clipboard p b { display: inline-block; min-width: 20%; }
+.ema-clipboard p:last-child { animation: ema-highlight .7s ease 1.35s both; }
+.ema-plan .ema-scan { animation-delay: .8s; }
+.ema-plan .ema-status { animation-delay: 2.23s; }
+
+/* 8. A letter unfolds and leaves the unconfirmed deadline outside. */
+.ema-letter { background: #eee9d9; }
+.ema-envelope {
+  position: absolute;
+  inset: 40% 8% 9%;
+  border-radius: 2cqw;
+  background: #d5dec0;
+  clip-path: polygon(0 18%, 50% 53%, 100% 18%, 100% 100%, 0 100%);
+}
+.ema-letter[data-beat="0"] > .ema-paper {
+  margin: 0 5cqw;
+  animation: ema-unfold 1.8s var(--ease) both;
+  transform-origin: bottom;
+  font-size: .92em;
+}
+.ema-letter .ema-paper p:last-child b { display: block; text-align: right; }
+.ema-letter-rule span { animation: ema-light .5s ease .2s both; }
+.ema-letter-rule span + span { animation-delay: .55s; }
+.ema-omit {
+  justify-self: center;
+  padding: 1.4cqw 2cqw;
+  animation: ema-elide 1.3s var(--ease) .65s both;
+}
+.ema-omit b { margin-left: 2cqw; }
+.ema-letter .ema-status { animation-delay: 1.85s; }
+
+/* 9. Job lines arrive as a message, then separate by recipient. */
+.ema-staff { background: #e2ebdf; }
+.ema-staff-message, .ema-staff-roles { padding: 3cqw; }
+.ema-staff-message p {
+  padding: 2cqw 2.6cqw;
+  border-radius: 2cqw 2cqw 2cqw .5cqw;
+  background: #e3eddd;
+  animation: ema-chat .6s var(--ease) .3s both;
+}
+.ema-staff-message p + p { margin-top: 1.5cqw; animation-delay: .92s; }
+.ema-staff-message p:last-child { animation-delay: 1.48s; }
+.ema-staff-roles p {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  gap: 2cqw;
+  padding: 2cqw 0;
+  border-bottom: 1px solid var(--line);
+  animation: ema-role .9s var(--ease) .2s both;
+}
+.ema-staff-roles p:nth-child(2) { animation-delay: .85s; }
+.ema-staff-roles small { margin-top: 2cqw; animation: ema-ink .6s ease 1.5s both; }
+
+/* 10. The notification starts long, gets retyped, and ends after two lines. */
+.ema-phone { background: #ebe8dc; }
+.ema-device {
+  width: 83%;
+  margin-inline: auto;
+  padding: 3.5cqw;
+  border: 1.25cqw solid #52675a;
+  border-radius: 4.8cqw;
+  background: #fbfdf7;
+  box-shadow: 0 2cqw 4cqw #29392b27;
+  font-size: .9em;
+}
+.ema-device > strong { display: block; margin-bottom: 2.4cqw; }
+.ema-fold {
+  padding: 1cqw 0;
+  border-top: 1px dashed #809584;
+  color: #3f5d4d;
+  font-size: .85em;
+}
+.ema-long-message { animation: ema-scroll-message 1.9s var(--ease) both; }
+.ema-long-message p, .ema-short-message p, .ema-short-message .ema-typed {
+  padding: 2cqw;
+  background: #e5eee2;
+  border-radius: 1.3cqw;
+}
+.ema-long-message p + p, .ema-short-message > * + * { margin-top: 1.6cqw; }
+.ema-short-message > .ema-typed:nth-child(2) span { animation-delay: calc(2.15s + var(--i) * .039s); }
+.ema-short-message mark { animation: ema-highlight .7s ease .4s both; }
+.ema-short-message p + p mark { animation-delay: 1s; }
+
+@keyframes ema-key { from { visibility: hidden; } to { visibility: visible; } }
+@keyframes ema-stamp { from { opacity: 0; transform: scale(1.35) rotate(-5deg); } to { opacity: 1; transform: none; } }
+@keyframes ema-spread-left { from { opacity: 0; transform: translateX(15cqw) rotate(8deg); } }
+@keyframes ema-spread-right { from { opacity: 0; transform: translateX(-15cqw) rotate(-8deg); } }
+@keyframes ema-scan { 0% { opacity: 0; transform: translateY(0); } 22% { opacity: 1; } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(19cqw); } }
+@keyframes ema-ticket { from { opacity: 0; transform: translate(17cqw, -18cqw) rotate(9deg); } }
+@keyframes ema-rise { from { opacity: 0; transform: translateY(4cqw); } }
+@keyframes ema-turn { from { opacity: 0; transform: perspective(50cqw) rotateY(-45deg); } }
+@keyframes ema-highlight { from { background-color: transparent; } to { background-color: var(--yellow); } }
+@keyframes ema-file-down { from { opacity: 0; transform: translateY(-10cqw); } }
+@keyframes ema-pick { from { transform: translate(-4cqw, -3cqw) rotate(-10deg); } }
+@keyframes ema-light { from { opacity: .4; background: #f2f0e8; } }
+@keyframes ema-open { from { opacity: 0; transform: scale(.88); } }
+@keyframes ema-ink { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes ema-inspect { 0% { opacity: 0; transform: translate(-46cqw, -10cqw); } 52% { opacity: 1; transform: translate(-22cqw, -5cqw); } 100% { transform: none; } }
+@keyframes ema-slide { from { opacity: 0; transform: translateX(-5cqw); } }
+@keyframes ema-decisions { from { opacity: 0; transform: translate(5cqw, -5cqw) scale(.91); } }
+@keyframes ema-clip { from { opacity: 0; transform: translateY(9cqw) rotate(-3deg); } }
+@keyframes ema-unfold { from { opacity: .1; clip-path: inset(70% 0 0); transform: translateY(5cqw) scaleY(.83); } to { clip-path: inset(0); } }
+@keyframes ema-elide { from { opacity: .3; transform: translateY(-4cqw); } }
+@keyframes ema-chat { from { opacity: 0; transform: scale(.9) translateY(2cqw); transform-origin: left bottom; } }
+@keyframes ema-role { from { transform: translateX(8cqw); opacity: 0; } }
+@keyframes ema-scroll-message { from { clip-path: inset(0 0 58%); } to { clip-path: inset(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ema *, .ema *::before, .ema *::after { animation: none !important; }
+  .ema-scan { display: none; }
+}

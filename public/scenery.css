@@ -1,0 +1,430 @@
+/* A paper panorama sits behind the whole stage, including the presentation controls. */
+.stage { isolation:isolate; overflow:hidden; background:#f8f0df; }
+.scenery, .landscape, .landscape-picture, .window-light {
+  position:absolute; inset:0; pointer-events:none; overflow:hidden;
+}
+.scenery { z-index:-1; background:#f7efdd; }
+.landscape {
+  --haze:#f8efdc;
+  background:var(--haze);
+  isolation:isolate;
+}
+.landscape[data-light="garden"] { --haze:#eaf0dd; }
+.landscape[data-light="window"] { --haze:#e9efdf; }
+.landscape[data-light="desk"] { --haze:#f2e5cc; }
+.landscape-picture {
+  inset:-4%;
+  animation: scenery-pan var(--period) ease-in-out infinite alternate;
+  mask-image: radial-gradient(ellipse 90% 84% at 57% 56%,#000 45%,#000e 66%,#0006 90%,transparent);
+}
+.landscape-picture img,.landscape-picture video {
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;
+}
+@keyframes scenery-pan {
+  from {transform:translateX(var(--pan)) translateY(.8%) scale(1.015)}
+  to {transform:translateX(calc(-1 * var(--pan))) translateY(-1.3%) scale(1.085)}
+}
+.landscape::after {
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 52% 64% at 13% 23%,#fcfaf5 18%,#fcfaf5ee 42%,#fcfaf599 65%,transparent 95%),
+    linear-gradient(to bottom,#faf6e6bd,transparent 16%,transparent 67%,#fcfaf5e8 91%,#fcfaf5 100%),
+    linear-gradient(100deg,#faefda26 30%,#f2ead54d 70%);
+}
+.window-light {
+  inset:-12%;z-index:1;opacity:.55;mix-blend-mode:soft-light;
+  background:linear-gradient(112deg,transparent 28%,#fff8dd99 36%,transparent 43%,#fff8dd80 52%,transparent 64%);
+  filter:blur(10px);animation:window-sun 11s ease-in-out infinite alternate;
+}
+[data-light="garden"] .window-light { animation-duration:8s; background:radial-gradient(ellipse at 18% 65%,#fff5bf 2%,transparent 27%),radial-gradient(ellipse at 72% 10%,#fff6cd,transparent 40%); }
+[data-light="desk"] .window-light { animation-duration:15s; }
+@keyframes window-sun {from{transform:translate(-5%,1%) rotate(-3deg)}to{transform:translate(6%,-2%) rotate(2deg)}}
+.masthead { background:linear-gradient(#fcfaf5eb, #fcfaf588 70%,transparent); }
+.caption { position:relative; isolation:isolate; border-color:#9aa995; }
+.caption::before { content:"";position:absolute;z-index:-1;inset:-1.3cqw -4cqw -1.6cqw; background:linear-gradient(transparent,#fcfaf5ee 24%,#fcfaf5 95%); }
+.controls { background:#fcfaf5f2; }
+.intro { isolation:isolate; }
+.intro::before {content:"";position:absolute;inset:-1em -1.8em -1.25em -2em;z-index:-1;background:#fcfaf5d9;mask-image:linear-gradient(to right,black 70%,transparent),linear-gradient(to bottom,transparent,black 12%,black 78%,transparent);mask-composite:intersect;}
+#motion:has(.mb-scene) { background:radial-gradient(ellipse closest-side,#fcfaf5f7 35%,#fcfaf5de 73%,transparent 145%); }
+@media(max-width:820px) and (orientation:portrait) {
+  .landscape::after { background:linear-gradient(180deg,#fcfaf5dc 0%,#fcfaf5ed 24%,#fcfaf580 42%,#fcfaf529 60%,#fcfaf5ed 88%); }
+  .caption::before{inset:-8px -5vw -20px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  .landscape-picture,.window-light{animation:none;}
+  .landscape-picture video{display:none;}
+}
+/* Soft shadows travel independently of the painted background. */
+.landscape::before {
+  content:"";position:absolute;z-index:0;inset:-8%;pointer-events:none;
+  background:linear-gradient(115deg,transparent 55%,#68432733 57%,transparent 59%,transparent 69%,#6843272b 70%,transparent 73%);
+  filter:blur(7px);mix-blend-mode:multiply;
+  animation:scenery-shadow 12s ease-in-out infinite alternate;
+}
+.landscape-picture {z-index:-1;}
+[data-light="garden"]::before,[data-light="sun"]::before {
+  background:
+    radial-gradient(ellipse 7% 13% at 91% 35%,#47653d5c,transparent),
+    radial-gradient(ellipse 12% 8% at 83% 24%,#47653d52,transparent),
+    radial-gradient(ellipse 8% 19% at 98% 17%,#47653d61,transparent);
+  transform-origin:100% 6%;animation-duration:7.5s;
+}
+@keyframes scenery-shadow {from{transform:translate(-1%,-1%) rotate(-3deg)}to{transform:translate(2%,2%) rotate(4deg)}}
+#motion:has(.mb-scene) { background:none; }
+#motion:has(.mb-scene)::before {
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:radial-gradient(ellipse 60% 60%,#fcfaf5fa 35%,#fcfaf5e6 53%,#fcfaf5a6 71%,transparent 100%);
+}
+@media(prefers-reduced-motion:reduce) { .landscape::before {animation:none;} }
+
+/* Chapters 2–20 ambient motifs rendered inside .landscape > .ambient-props (3 x <i>) */
+.landscape[data-motif] .ambient-props {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image:
+    linear-gradient(to bottom, transparent 2%, #000 10%, #000 84%, transparent 94%),
+    linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  mask-composite: intersect;
+}
+.landscape[data-motif] .ambient-props > i {
+  position: absolute;
+  display: block;
+  font-style: normal;
+  box-sizing: border-box;
+}
+.landscape[data-motif] .ambient-props > i::before,
+.landscape[data-motif] .ambient-props > i::after {
+  content: "";
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+}
+
+/* 1) pages: 종이 넘김 (바닥 문서 묶음 + 펼쳐지는 중간 장 + 날아가는 낱장) */
+.landscape[data-motif="pages"] .ambient-props {
+  mask-image:
+    radial-gradient(ellipse 32cqw 24cqw at 25cqw 36cqw, #000 46%, #000b 74%, transparent 99%),
+    linear-gradient(to bottom, transparent 2%, #000 10%, #000 84%, transparent 94%);
+  mask-composite: intersect;
+}
+.landscape[data-motif="pages"] .ambient-props > i {
+  border: .15cqw solid #a9936d;
+  border-radius: .45cqw;
+  background-color: #fff8e6;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.2cqw, #7d968248 1.2cqw 1.4cqw);
+  background-position: center 2.2cqw;
+  background-repeat: no-repeat;
+  background-size: 68% 66%;
+  box-shadow: .35cqw .55cqw .9cqw #4a3c2829;
+}
+.landscape[data-motif="pages"] .ambient-props > i:nth-child(1) {
+  left: 16cqw;
+  bottom: 14cqw;
+  width: 9.2cqw;
+  height: 11.4cqw;
+  background-color: #f6ebd1;
+  transform: rotate(-7deg);
+  animation: motif-page-rest 5.6s ease-in-out infinite;
+}
+.landscape[data-motif="pages"] .ambient-props > i:nth-child(1)::after {
+  inset: 0 0 auto auto;
+  width: 1.8cqw;
+  height: 1.8cqw;
+  background: linear-gradient(225deg, #f0dfc0 48%, #d7c099 52%);
+  border-radius: 0 .35cqw 0 .35cqw;
+}
+.landscape[data-motif="pages"] .ambient-props > i:nth-child(2) {
+  left: 17.2cqw;
+  bottom: 14.7cqw;
+  width: 9cqw;
+  height: 11.2cqw;
+  background-color: #fffdf7;
+  box-shadow: inset 0 1cqw 0 #f5dd8ecc, .45cqw .65cqw 1cqw #4538232e;
+  transform-origin: 12% 88%;
+  transform: rotate(-2deg);
+  animation: motif-page-flip 5.6s ease-in-out infinite;
+}
+.landscape[data-motif="pages"] .ambient-props > i:nth-child(3) {
+  left: 27.6cqw;
+  bottom: 17.5cqw;
+  width: 6.8cqw;
+  height: 8.4cqw;
+  background-color: #ecf5e4;
+  border-color: #88a48c;
+  opacity: .82;
+  transform: rotate(9deg);
+  animation: motif-page-glide 5.6s ease-in-out -1.4s infinite;
+}
+@keyframes motif-page-rest {
+  0%, 100% { transform: rotate(-7deg) translateY(0); }
+  50% { transform: rotate(-9deg) translate(-.3cqw, -.25cqw); }
+}
+@keyframes motif-page-flip {
+  0%, 100% { transform: perspective(26cqw) rotateY(0deg) rotate(-2deg) translate(0, 0); opacity: .94; }
+  38% { transform: perspective(26cqw) rotateY(-46deg) rotate(-14deg) translate(1.2cqw, -2.1cqw); opacity: .98; }
+  72% { transform: perspective(26cqw) rotateY(-64deg) rotate(6deg) translate(3cqw, -1.3cqw); opacity: .52; }
+}
+@keyframes motif-page-glide {
+  0%, 100% { transform: translate(-1.2cqw, 1cqw) rotate(-4deg); opacity: .35; }
+  45% { transform: translate(1.4cqw, -1.3cqw) rotate(8deg); opacity: .88; }
+  85% { transform: translate(3.6cqw, -2.4cqw) rotate(14deg); opacity: .18; }
+}
+
+/* 2) signal: 전달 파동 (발신 핵 + 안팎 교차 파동 링) */
+.landscape[data-motif="signal"] .ambient-props {
+  mask-image:
+    radial-gradient(ellipse 30cqw 24cqw at 26cqw 37cqw, #000 46%, #000a 74%, transparent 99%),
+    linear-gradient(to bottom, transparent 2%, #000 10%, #000 84%, transparent 94%);
+  mask-composite: intersect;
+}
+.landscape[data-motif="signal"] .ambient-props > i {
+  border-radius: 50%;
+}
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(1) {
+  left: 23.5cqw;
+  bottom: 16.5cqw;
+  width: 4.8cqw;
+  height: 4.8cqw;
+  background: radial-gradient(circle, #ffe95c 22%, #e07b42 56%, #1f766538 80%, transparent 100%);
+  border: .2cqw solid #1f7665b8;
+  box-shadow: 0 0 0 .55cqw #2179671c;
+  animation: motif-signal-core 3.2s ease-in-out infinite;
+}
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(1)::after {
+  inset: 28% 28%;
+  border-radius: 50%;
+  background: #fffdf5d8;
+}
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(2),
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(3) {
+  left: 19.7cqw;
+  bottom: 12.7cqw;
+  width: 12.4cqw;
+  height: 12.4cqw;
+}
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(2) {
+  border: .24cqw solid #1f7665;
+  background: radial-gradient(circle, transparent 58%, #278a7622 86%, transparent 100%);
+  transform: scale(.78);
+  opacity: .74;
+  animation: motif-signal-wave 4.2s cubic-bezier(.2, .6, .35, 1) infinite;
+}
+.landscape[data-motif="signal"] .ambient-props > i:nth-child(3) {
+  border: .22cqw dashed #c78b32;
+  background: radial-gradient(circle, transparent 62%, #f5dd8e2b 90%, transparent 100%);
+  transform: scale(1.16);
+  opacity: .56;
+  animation: motif-signal-wave 4.2s cubic-bezier(.2, .6, .35, 1) -2.1s infinite;
+}
+@keyframes motif-signal-core {
+  0%, 100% { transform: scale(.92); }
+  50% { transform: scale(1.14); }
+}
+@keyframes motif-signal-wave {
+  0% { transform: scale(.38); opacity: .9; }
+  75% { opacity: .44; }
+  100% { transform: scale(1.44); opacity: 0; }
+}
+
+/* 3) review: 확인도장 (확인 문서 카드 + 원형 확인 도장 자국 ✓ + 도장 찍기) */
+.landscape[data-motif="review"] .ambient-props {
+  mask-image:
+    radial-gradient(ellipse 32cqw 24cqw at 26cqw 37cqw, #000 48%, #000b 75%, transparent 99%),
+    linear-gradient(to bottom, transparent 2%, #000 10%, #000 84%, transparent 94%);
+  mask-composite: intersect;
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(1) {
+  left: 19.2cqw;
+  bottom: 12.2cqw;
+  width: 11.4cqw;
+  height: 9.2cqw;
+  border: .16cqw solid #b69d75;
+  border-radius: .55cqw;
+  background-color: #fff9ec;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 1.2cqw, #6e867442 1.2cqw 1.44cqw);
+  background-position: 1.2cqw 1.4cqw;
+  background-repeat: no-repeat;
+  background-size: 46% 52%;
+  box-shadow: .35cqw .55cqw .9cqw #45372326;
+  transform: rotate(-3deg);
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(2) {
+  left: 23.8cqw;
+  bottom: 13.3cqw;
+  width: 5.6cqw;
+  height: 5.6cqw;
+  border-radius: 50%;
+  border: .26cqw solid #b9442d;
+  background: radial-gradient(circle, #d95d4224 68%, transparent 100%);
+  transform: rotate(-8deg);
+  opacity: .92;
+  animation: motif-seal-mark 5.2s ease-in-out infinite;
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(2)::before {
+  inset: .42cqw;
+  border-radius: 50%;
+  border: .14cqw dashed #b9442da6;
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(2)::after {
+  left: 1.98cqw;
+  top: .98cqw;
+  width: 1.22cqw;
+  height: 2.35cqw;
+  border-right: .34cqw solid #b9442d;
+  border-bottom: .34cqw solid #b9442d;
+  transform: rotate(40deg);
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(3) {
+  left: 23.4cqw;
+  bottom: 14.8cqw;
+  width: 6.6cqw;
+  height: 7.1cqw;
+  transform-origin: 50% 85%;
+  transform: translate(3.8cqw, -2.6cqw) rotate(14deg);
+  animation: motif-seal-press 5.2s cubic-bezier(.3, .8, .35, 1) infinite;
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(3)::before {
+  left: 1.75cqw;
+  top: 0;
+  width: 3.1cqw;
+  height: 4.3cqw;
+  border-radius: 50% 50% 34% 34%;
+  background: linear-gradient(135deg, #d77657, #a43f29);
+  box-shadow: .2cqw .35cqw .55cqw #3d221933;
+}
+.landscape[data-motif="review"] .ambient-props > i:nth-child(3)::after {
+  left: .2cqw;
+  bottom: 0;
+  width: 6.2cqw;
+  height: 2.3cqw;
+  border-radius: .45cqw;
+  border: .14cqw solid #8f6b46;
+  background: linear-gradient(to bottom, #efd093 0 64%, #9e3522 64% 100%);
+  box-shadow: .25cqw .45cqw .7cqw #3d221936;
+}
+@keyframes motif-seal-mark {
+  0%, 34% { transform: rotate(-8deg) scale(.86); opacity: .28; }
+  46%, 82% { transform: rotate(-8deg) scale(1); opacity: .94; }
+  100% { transform: rotate(-8deg) scale(.92); opacity: .45; }
+}
+@keyframes motif-seal-press {
+  0%, 100% { transform: translate(3.6cqw, -2.8cqw) rotate(14deg); }
+  26% { transform: translate(.8cqw, -3cqw) rotate(-8deg); }
+  42%, 55% { transform: translate(0, 1cqw) rotate(-2deg) scaleY(.94); }
+  74% { transform: translate(2.8cqw, -2.2cqw) rotate(10deg); }
+}
+
+/* 4) garden: 나뭇잎 (우상단 가장자리 잎 + 본문 아래 바람에 흔들리는 잎들) */
+.landscape[data-motif="garden"] .ambient-props {
+  mask-image:
+    linear-gradient(to bottom, transparent 2%, #000 9%, #000 84%, transparent 94%),
+    linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-composite: intersect;
+}
+.landscape[data-motif="garden"] .ambient-props > i {
+  border-radius: 90% 8% 90% 8%;
+  box-shadow: .25cqw .45cqw .7cqw #28422626;
+}
+.landscape[data-motif="garden"] .ambient-props > i::after {
+  left: 14%;
+  right: 14%;
+  top: 48%;
+  height: .14cqw;
+  border-radius: 1cqw;
+  background: #fcfaf588;
+  transform: rotate(-18deg);
+}
+.landscape[data-motif="garden"] .ambient-props > i:nth-child(1) {
+  right: 3.4cqw;
+  top: 7.5cqw;
+  width: 7.2cqw;
+  height: 4.6cqw;
+  background: linear-gradient(135deg, #689454, #386640);
+  transform-origin: 94% 12%;
+  transform: rotate(-14deg);
+  animation: motif-leaf-sway 7.4s ease-in-out infinite alternate;
+}
+.landscape[data-motif="garden"] .ambient-props > i:nth-child(2) {
+  left: 19cqw;
+  bottom: 14cqw;
+  width: 6.6cqw;
+  height: 4.3cqw;
+  border-radius: 8% 90% 8% 90%;
+  background: linear-gradient(135deg, #87ad64, #4c7a4e);
+  transform: rotate(12deg);
+  animation: motif-leaf-drift 8.2s ease-in-out infinite;
+}
+.landscape[data-motif="garden"] .ambient-props > i:nth-child(2)::after {
+  transform: rotate(18deg);
+}
+.landscape[data-motif="garden"] .ambient-props > i:nth-child(3) {
+  left: 28cqw;
+  bottom: 20cqw;
+  width: 5cqw;
+  height: 3.3cqw;
+  background: linear-gradient(135deg, #e7c565, #899d44);
+  transform: rotate(-22deg);
+  animation: motif-leaf-float 6.8s ease-in-out -2.2s infinite;
+}
+@keyframes motif-leaf-sway {
+  0% { transform: rotate(-16deg) translate(0, 0); }
+  50% { transform: rotate(-4deg) translate(-.6cqw, .6cqw); }
+  100% { transform: rotate(-20deg) translate(.3cqw, -.3cqw); }
+}
+@keyframes motif-leaf-drift {
+  0%, 100% { transform: translate(0, 0) rotate(12deg); opacity: .82; }
+  50% { transform: translate(2.6cqw, -2.1cqw) rotate(26deg); opacity: .94; }
+}
+@keyframes motif-leaf-float {
+  0%, 100% { transform: translate(0, 0) rotate(-22deg); opacity: .78; }
+  50% { transform: translate(-1.8cqw, -2.2cqw) rotate(-6deg); opacity: .92; }
+}
+
+@media (max-width: 820px) and (orientation: portrait) {
+  .landscape[data-motif] .ambient-props {
+    opacity: .84;
+    mask-image: linear-gradient(to bottom, transparent 4%, #000 12%, #000 78%, transparent 88%);
+  }
+  .landscape[data-motif] .ambient-props > i {
+    transform-origin: center;
+  }
+  /* 모바일에서는 하단 조작 막대(약 24cqw) 위 빈 가장자리에 배치해 상단 탐색 단추·하단 막대와 겹치지 않게 한다 */
+  .landscape[data-motif="pages"] .ambient-props > i:nth-child(1) { left: auto; right: 12cqw; bottom: 26cqw; top: auto; width: 13cqw; height: 16cqw; }
+  .landscape[data-motif="pages"] .ambient-props > i:nth-child(2) { left: auto; right: 10cqw; bottom: 27cqw; top: auto; width: 12.6cqw; height: 15.6cqw; }
+  .landscape[data-motif="pages"] .ambient-props > i:nth-child(3) { left: 6cqw; bottom: 27cqw; width: 10cqw; height: 12.4cqw; }
+  .landscape[data-motif="signal"] .ambient-props > i:nth-child(1) { left: auto; right: 14cqw; bottom: 29cqw; top: auto; width: 7.5cqw; height: 7.5cqw; }
+  .landscape[data-motif="signal"] .ambient-props > i:nth-child(2),
+  .landscape[data-motif="signal"] .ambient-props > i:nth-child(3) { left: auto; right: 8cqw; bottom: 23cqw; top: auto; width: 19cqw; height: 19cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(1) { left: auto; right: 7cqw; bottom: 26cqw; top: auto; width: 17cqw; height: 13.5cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(2) { left: auto; right: 12cqw; bottom: 27.8cqw; top: auto; width: 8.4cqw; height: 8.4cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(2)::after { left: 2.85cqw; top: 1.4cqw; width: 1.8cqw; height: 3.4cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(3) { left: auto; right: 11.5cqw; bottom: 30cqw; top: auto; width: 9.8cqw; height: 10.6cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(3)::before { left: 2.6cqw; width: 4.5cqw; height: 6.4cqw; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(3)::after { width: 9.2cqw; height: 3.4cqw; }
+  .landscape[data-motif="garden"] .ambient-props > i:nth-child(1) { right: 5cqw; top: 19cqw; width: 11cqw; height: 7.2cqw; }
+  .landscape[data-motif="garden"] .ambient-props > i:nth-child(2) { left: auto; right: 9cqw; bottom: 27cqw; width: 10.5cqw; height: 6.8cqw; }
+  .landscape[data-motif="garden"] .ambient-props > i:nth-child(3) { left: 6cqw; bottom: 28cqw; width: 8.2cqw; height: 5.4cqw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landscape[data-motif] .ambient-props,
+  .landscape[data-motif] .ambient-props > i,
+  .landscape[data-motif] .ambient-props > i::before,
+  .landscape[data-motif] .ambient-props > i::after {
+    animation: none !important;
+  }
+  .landscape[data-motif="pages"] .ambient-props > i:nth-child(2) {
+    transform: perspective(26cqw) rotateY(-28deg) rotate(-9deg) translate(.9cqw, -1.2cqw);
+  }
+  .landscape[data-motif="pages"] .ambient-props > i:nth-child(3) {
+    opacity: .72;
+    transform: translate(.8cqw, -.6cqw) rotate(9deg);
+  }
+  .landscape[data-motif="signal"] .ambient-props > i:nth-child(2) { transform: scale(.82); opacity: .7; }
+  .landscape[data-motif="signal"] .ambient-props > i:nth-child(3) { transform: scale(1.2); opacity: .48; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(2) { transform: rotate(-8deg) scale(1); opacity: .9; }
+  .landscape[data-motif="review"] .ambient-props > i:nth-child(3) { transform: translate(3.4cqw, -2.4cqw) rotate(12deg); }
+}
