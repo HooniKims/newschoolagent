@@ -16,10 +16,12 @@
   <script defer src="./motion-b.js?v=family1"></script>
   <link rel="stylesheet" href="./chat-typing.css">
   <link rel="stylesheet" href="./prompt-motion.css">
+  <link rel="stylesheet" href="./live.css">
   <script defer src="./chat-typing.js"></script>
   <script defer src="./prompt-motion.js?v=family1"></script>
-  <script defer src="./presenter-controls.js?v=touch1"></script>
-  <script defer src="./deck.js?v=touch1"></script>
+  <script defer src="./presenter-controls.js?v=live1"></script>
+  <script defer src="./deck.js?v=live1"></script>
+  <script defer src="./live.js"></script>
 </head>
 <body>
   <main class="deck" id="deck" aria-label="New 에이전트 강의 발표 슬라이드">
@@ -51,11 +53,16 @@
           <button id="fullscreen" type="button" title="전체 화면 (F)" aria-label="전체 화면">⛶</button>
         </nav>
         <nav aria-label="슬라이드 이동">
-          <button id="rotate-view" type="button" aria-pressed="false" title="발표 화면 회전">가로 보기</button><button id="previous" type="button" aria-label="이전 단계">←</button>
+          <button id="live-open" type="button" aria-haspopup="dialog" data-state="idle"><span class="live-dot" aria-hidden="true"></span><span class="live-open-label">실시간 수업</span></button><button id="rotate-view" type="button" aria-pressed="false" title="발표 화면 회전">가로 보기</button><button id="previous" type="button" aria-label="이전 단계">←</button>
           <output id="position" aria-live="polite"></output>
           <button id="next" type="button" aria-label="다음 단계">→</button>
         </nav>
       </footer>
+
+      <div id="live-toast" class="live-toast" role="status" aria-live="polite" hidden>
+        <span id="live-toast-text"></span>
+        <button id="live-toast-solo" type="button">혼자 보기</button>
+      </div>
 
       <dialog id="panel" aria-labelledby="panel-title">
         <header>
@@ -63,6 +70,87 @@
           <form method="dialog"><button type="submit" autofocus>닫기</button></form>
         </header>
         <div id="panel-content"></div>
+      </dialog>
+
+      <dialog id="live-dialog" aria-labelledby="live-title">
+        <div class="live-head">
+          <h2 id="live-title">실시간 수업</h2>
+          <button id="live-close" class="live-btn" type="button">닫기</button>
+        </div>
+
+        <p id="live-alert" class="live-alert" role="alert" hidden></p>
+
+        <section id="live-idle-panel">
+          <div class="live-tabs" role="tablist" aria-label="참여 방식">
+            <button id="live-tab-viewer" type="button" role="tab" aria-selected="true" aria-controls="live-join-form">참여하기</button>
+            <button id="live-tab-host" type="button" role="tab" aria-selected="false" aria-controls="live-host-form">수업 열기</button>
+          </div>
+
+          <form id="live-join-form" class="live-form" novalidate>
+            <label for="live-code-input">강사가 알려 준 4자리 수업 코드</label>
+            <div class="live-input-row">
+              <input id="live-code-input" class="live-code-input" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code" placeholder="1234">
+              <button id="live-join-submit" class="live-btn live-btn-primary" type="submit">참여하기</button>
+            </div>
+            <p class="live-hint">참여하지 않아도 지금 화면에서 바로 혼자 넘겨 볼 수 있습니다.</p>
+          </form>
+
+          <form id="live-host-form" class="live-form" hidden novalidate>
+            <label for="live-password-input">강사 비밀번호</label>
+            <div class="live-input-row">
+              <input id="live-password-input" type="password" autocomplete="current-password" placeholder="비밀번호 입력">
+              <button id="live-host-submit" class="live-btn live-btn-primary" type="submit">수업 시작</button>
+            </div>
+            <p class="live-hint">수업을 열면 참여자가 입력할 4자리 수업 코드가 만들어집니다.</p>
+          </form>
+        </section>
+
+        <section id="live-host-panel" class="live-card" hidden>
+          <div class="live-code-box">
+            <div class="live-code-meta">
+              <span class="live-code-label">참여자 수업 코드</span>
+              <strong id="live-host-code" class="live-code-value"></strong>
+            </div>
+            <button id="live-copy-code" class="live-btn live-btn-accent" type="button">코드 복사</button>
+          </div>
+
+          <div class="live-share-row">
+            <span id="live-share-url" class="live-share-url"></span>
+            <button id="live-copy-link" class="live-btn" type="button">링크 복사</button>
+          </div>
+
+          <div class="live-status-row">
+            <span id="live-host-status">연결 중…</span>
+            <button id="live-host-reconnect" class="live-btn" type="button">재접속</button>
+          </div>
+
+          <div class="live-actions">
+            <button id="live-host-end" class="live-btn live-btn-danger" type="button">수업 종료</button>
+            <button id="live-host-close" class="live-btn" type="button">닫기</button>
+          </div>
+        </section>
+
+        <section id="live-viewer-panel" class="live-card" hidden>
+          <div class="live-code-box">
+            <div class="live-code-meta">
+              <span class="live-code-label">참여 중인 수업 코드</span>
+              <strong id="live-viewer-code" class="live-code-value"></strong>
+            </div>
+            <button id="live-viewer-reconnect" class="live-btn" type="button">재접속</button>
+          </div>
+
+          <p id="live-viewer-status" class="live-hint"></p>
+
+          <div class="live-mode-group" role="group" aria-label="화면 보기 방식">
+            <button id="live-follow-btn" class="live-btn" type="button" aria-pressed="true">따라가기</button>
+            <button id="live-solo-btn" class="live-btn" type="button" aria-pressed="false">혼자 보기</button>
+          </div>
+
+          <div class="live-actions">
+            <button id="live-viewer-leave" class="live-btn live-btn-danger" type="button">수업 나가기</button>
+            <button id="live-viewer-close" class="live-btn" type="button">닫기</button>
+          </div>
+        </section>
       </dialog>
     </div>
   </main>

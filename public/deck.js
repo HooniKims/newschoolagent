@@ -178,7 +178,9 @@
     loop.play().catch(() => loop.remove());
   }
 
-  function move(index, part = 0, writeHash = true, requestedPhase = -1) {
+  let sceneHash = '';
+  function move(index, part = 0, writeHash = true, requestedPhase = -1, fromHost = false) {
+    if (!fromHost && sceneHash && window.liveFollowing?.()) return;
     const target = Math.min(lessons.length - 1, Math.max(0, index));
     const changedPage = page !== target;
     page = target;
@@ -228,6 +230,11 @@
     const hash = '#' + (page + 1) + (opening ? '' : turns.length ? '.' + (beat + 1) +
       (turn ? '.p' + (phase + 1) : '.result') : '.' + (beat + 1));
     if (writeHash && location.hash !== hash) history.pushState(null, '', hash);
+    if (fromHost && location.hash !== hash) history.replaceState(null, '', hash);
+    if (sceneHash !== hash) {
+      sceneHash = hash;
+      if (!fromHost) window.dispatchEvent(new CustomEvent('deck:position', {detail:hash}));
+    }
   }
 
   function playScene() {
@@ -241,11 +248,22 @@
     else motion.innerHTML = window.EVENT_MOTION[page + 1](beat);
   }
 
-  function fromHash() {
-    const match = /^#(\d+)(?:\.(\d+)(?:\.(?:p(\d+)|(result)))?)?$/.exec(location.hash);
+  function applyHash(hash, fromHost = false) {
+    const match = /^#(\d+)(?:\.(\d+)(?:\.(?:p(\d+)|(result)))?)?$/.exec(hash);
+    if (fromHost && (!match || hash === sceneHash)) return;
     const position = match?.[4] ? Infinity : match?.[3] ? Number(match[3]) - 1 : match?.[2] ? 0 : -1;
-    move(Number(match?.[1] || 1) - 1, Number(match?.[2] || 1) - 1, false, position);
+    move(Number(match?.[1] || 1) - 1, Number(match?.[2] || 1) - 1, false, position, fromHost);
   }
+
+  function fromHash() {
+    if (window.liveFollowing?.()) history.replaceState(null, '', sceneHash);
+    else applyHash(location.hash);
+  }
+
+  window.deckLive = {
+    hash: () => sceneHash,
+    apply: hash => applyHash(hash, true)
+  };
 
   function advance(direction) {
     const count = lessons[page].steps[beat].turns?.length || 0;
@@ -322,6 +340,7 @@
   byId('open-material').addEventListener('click', () => togglePanel('material'));
 
   document.addEventListener('keydown', event => {
+    if (document.querySelector('dialog[open]:not(#panel)')) return;
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
       event.target.closest('input, textarea, select, [contenteditable]')) return;
 

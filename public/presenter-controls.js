@@ -81,7 +81,7 @@ window.installPresenterControls = function ({ screen, surface, button, panel, mo
   document.addEventListener('pointerdown', () => { tabNavigation = false; });
   document.addEventListener('keydown', event => {
     if (event.key === 'Tab') tabNavigation = true;
-    if (event.defaultPrevented || panel.open || event.isComposing || event.altKey || event.ctrlKey ||
+    if (event.defaultPrevented || document.querySelector('dialog[open]') || event.isComposing || event.altKey || event.ctrlKey ||
         event.metaKey || event.target.closest?.('input,textarea,select,[contenteditable]:not([contenteditable="false"])')) return;
     const key = event.key === 'Unidentified' || !event.key ? event.code : event.key;
     const isEnter = ['Enter','NumpadEnter'].includes(key);
