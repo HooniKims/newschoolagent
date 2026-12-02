@@ -376,6 +376,11 @@
   byId('controls').hidden = false;
   // Reopening a presentation starts at the artwork even with yesterday's input URL.
   const entryPage = Number(/^#(\d+)/.exec(location.hash)?.[1] || 1);
-  move(entryPage - 1, 0, false);
-  history.replaceState(null, '', '#' + (page + 1));
+  if (new URLSearchParams(location.search).get('view') === 'public') {
+    stage.classList.add('public-view');
+    applyHash(location.hash || '#1');
+  } else {
+    move(entryPage - 1, 0, false);
+    history.replaceState(null, '', '#' + (page + 1));
+  }
 })();

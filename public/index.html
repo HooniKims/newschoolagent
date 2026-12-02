@@ -16,12 +16,12 @@
   <script defer src="./motion-b.js?v=family1"></script>
   <link rel="stylesheet" href="./chat-typing.css">
   <link rel="stylesheet" href="./prompt-motion.css">
-  <link rel="stylesheet" href="./live.css">
+  <link rel="stylesheet" href="./live.css?v=public1">
   <script defer src="./chat-typing.js"></script>
   <script defer src="./prompt-motion.js?v=family1"></script>
   <script defer src="./presenter-controls.js?v=live1"></script>
-  <script defer src="./deck.js?v=live1"></script>
-  <script defer src="./live.js"></script>
+  <script defer src="./deck.js?v=public1"></script>
+  <script defer src="./live.js?v=public1"></script>
 </head>
 <body>
   <main class="deck" id="deck" aria-label="New 에이전트 강의 발표 슬라이드">
@@ -46,6 +46,7 @@
       </article>
       <footer class="controls" id="controls" hidden>
         <nav aria-label="발표 도구">
+          <a class="public-entry" href="/?view=public#1.1.p1" target="_blank" rel="noopener" aria-label="상시 공개 강의 (새 탭)">상시 공개 강의 ↗</a>
           <button id="open-list" type="button" title="장 목록 (O)">목록</button>
           <button id="open-material" type="button">입력·확인</button>
           <button id="open-notes" type="button" title="강사 노트 (N)">노트</button>
@@ -75,6 +76,7 @@
       <dialog id="live-dialog" aria-labelledby="live-title">
         <div class="live-head">
           <h2 id="live-title">실시간 수업</h2>
+          <a class="public-entry" href="/?view=public#1.1.p1" target="_blank" rel="noopener" aria-label="상시 공개 강의 (새 탭)">상시 공개 강의 ↗</a>
           <button id="live-close" class="live-btn" type="button">닫기</button>
         </div>
 

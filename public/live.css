@@ -385,3 +385,10 @@
     align-items: flex-start;
   }
 }
+
+.public-entry { display:inline-flex; align-items:center; border:1px solid #a3b699; border-radius:999px; color:#234535; background:#fcfaf5; text-decoration:none; padding:.5em .85em; white-space:nowrap; }
+.controls .public-entry, .public-view #live-open { display:none; }
+.robot-opening:not(.public-view) .controls nav:first-child { visibility:visible; }
+.robot-opening:not(.public-view) .controls nav:first-child > :not(.public-entry) { display:none; }
+.robot-opening:not(.public-view) .controls .public-entry { display:inline-flex; }
+.live-head { flex-wrap:wrap; }

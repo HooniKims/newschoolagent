@@ -892,5 +892,5 @@
     render();
   }
 
-  init();
+  if (new URLSearchParams(location.search).get('view') !== 'public') init();
 })();
